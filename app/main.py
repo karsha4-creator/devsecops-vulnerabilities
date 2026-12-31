@@ -1,16 +1,20 @@
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import hashlib
+from argon2 import PasswordHasher
+from argon2.exceptions import VerifyMismatchError, VerificationError
 import sqlite3
+import os
+from dotenv import load_dotenv
 
 from app.database import get_connection, create_tables
+load_dotenv()
 
+SECRET_KEY = os.getenv("SECRET_KEY")
 app = FastAPI(title="DevSecOps Security Gate")
+ph = PasswordHasher()
 
 
-# Temporary dummy secret for security scanning demonstration
-SECRET_KEY = "DEMO_SECRET_12345"
 
 
 # Input models
@@ -24,11 +28,14 @@ class Login(BaseModel):
     username: str
     password: str
 
-
-# Password hashing (temporary demo implementation)
 def hash_password(password):
-    return hashlib.sha256(password.encode()).hexdigest()
+    return ph.hash(password)
 
+def verify_password(password, hashed_password):
+    try:
+        return ph.verify(hashed_password, password)
+    except (VerifyMismatchError, VerificationError):
+        return False
 
 # Initialize database
 @app.on_event("startup")
@@ -81,50 +88,36 @@ def register(user: User):
 @app.post("/login")
 def login(user: Login):
     conn = get_connection()
-
     result = conn.execute(
-        """
-        SELECT * FROM users
-        WHERE username = ? AND password = ?
-        """,
-        (
-            user.username,
-            hash_password(user.password)
-        )
+        "SELECT * FROM users WHERE username = ?",
+        (user.username,)
     ).fetchone()
-
     conn.close()
 
-    if result:
-        return {
-            "message": "Login successful",
-            "user_id": result["id"]
-        }
+    if result and verify_password(user.password, result["password"]):
+        return {"message": "Login successful", "user_id": result["id"]}
 
-    raise HTTPException(
-        status_code=401,
-        detail="Invalid credentials"
-    )
+    raise HTTPException(status_code=401, detail="Invalid credentials")
 
 
 @app.get("/users/search")
 def search_users(username: str):
-
     conn = get_connection()
 
-    query = (
-        "SELECT id, username, email FROM users "
-        f"WHERE username LIKE '%{username}%'"
-    )
+    query = """
+        SELECT id, username, email
+        FROM users
+        WHERE username LIKE ?
+    """
 
-    result = conn.execute(query).fetchall()
+    result = conn.execute(
+        query,
+        (f"%{username}%",)
+    ).fetchall()
 
     conn.close()
 
     return [dict(user) for user in result]
-
-
-# User profile
 @app.get("/users/{user_id}")
 def get_user(user_id: int):
     conn = get_connection()

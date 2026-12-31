@@ -1,17 +1,18 @@
 
-name: DevSecOps Security Pipeline
+name: SecureGate Security Pipeline
 
 on:
   push:
     branches:
       - main
+      - phase6-secure-v2
   pull_request:
     branches:
       - main
+      - phase6-secure-v2
 
 jobs:
   security-scan:
-    name: Run Security Scanners
     runs-on: ubuntu-latest
 
     steps:
@@ -20,7 +21,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Run Gitleaks
+      - name: Gitleaks
         run: |
           docker run --rm \
             -v "$PWD:/repo" \
@@ -28,15 +29,15 @@ jobs:
             ghcr.io/gitleaks/gitleaks:v8.30.1 \
             git . --no-banner
 
-      - name: Run Semgrep
+      - name: Semgrep
         run: |
           docker run --rm \
             -v "$PWD:/src" \
             -w /src \
             semgrep/semgrep \
-            semgrep scan --config auto --no-git-ignore app/
+            semgrep scan --config auto app/
 
-      - name: Run Trivy
+      - name: Trivy
         uses: aquasecurity/trivy-action@master
         with:
           scan-type: fs
@@ -45,7 +46,7 @@ jobs:
           format: table
           exit-code: '0'
 
-      - name: Run Checkov
+      - name: Checkov
         uses: bridgecrewio/checkov-action@v12
         with:
           directory: .

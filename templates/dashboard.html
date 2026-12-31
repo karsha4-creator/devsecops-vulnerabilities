@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureGate | Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="dashboard-body">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">SG</span>
+            <span>SecureGate</span>
+        </div>
+
+        <p class="sidebar-label">WORKSPACE</p>
+
+        <nav class="side-nav">
+            <a href="/dashboard" class="side-link active">Overview</a>
+            <a href="#repository" class="side-link">Repository Scanner</a>
+            <a href="#engines" class="side-link">Security Engines</a>
+            <a href="#vulnerabilities" class="side-link">Vulnerabilities</a>
+            <a href="#activity" class="side-link">Scan Activity</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="/" class="side-link">← Back to Website</a>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="eyebrow">SECURITY OPERATIONS CENTER</p>
+                <h1>Dashboard Overview</h1>
+                <p>Monitor your repository security posture.</p>
+            </div>
+            <span class="status-badge">SYSTEM ONLINE</span>
+        </header>
+
+        <section class="welcome-panel">
+            <div>
+                <p class="eyebrow">WELCOME TO SECUREGATE</p>
+                <h2>Security starts before deployment.</h2>
+                <p>Identify vulnerabilities, detect exposed secrets and strengthen your development pipeline.</p>
+            </div>
+            <div class="welcome-symbol">SG</div>
+        </section>
+
+        <section class="dashboard-stats">
+            <div class="dash-card">
+                <p>Total Scans</p>
+                <h2>--</h2>
+                <span>Awaiting scan data</span>
+            </div>
+
+            <div class="dash-card">
+                <p>Critical Findings</p>
+                <h2>--</h2>
+                <span>Awaiting scan data</span>
+            </div>
+
+            <div class="dash-card">
+                <p>High Findings</p>
+                <h2>--</h2>
+                <span>Awaiting scan data</span>
+            </div>
+
+            <div class="dash-card">
+                <p>Security Status</p>
+                <h2 class="status-ready">READY</h2>
+                <span>Dashboard operational</span>
+            </div>
+        </section>
+
+        <section class="dashboard-panel" id="repository">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">SOURCE CODE ANALYSIS</p>
+                    <h2>Repository Scanner</h2>
+                    <p>Enter a public GitHub repository URL to begin.</p>
+                </div>
+            </div>
+
+            <form id="scanForm">
+                <div class="scan-input-group">
+                    <input
+                        type="url"
+                        id="repoUrl"
+                        placeholder="https://github.com/username/repository"
+                        required
+                    >
+                    <button type="submit" id="scanButton">Start Scan ↗</button>
+                </div>
+            </form>
+
+            <p id="scanStatus" class="scan-status">Waiting for repository input.</p>
+        </section>
+
+        <section class="dashboard-panel" id="engines">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">AUTOMATED SECURITY</p>
+                    <h2>Security Engines</h2>
+                    <p>Integrated tools in the SecureGate pipeline.</p>
+                </div>
+            </div>
+
+            <div class="scanner-grid">
+                <div class="scanner-card">
+                    <span class="engine-number">01</span>
+                    <h3>Gitleaks</h3>
+                    <p>Secret Detection</p>
+                    <span class="engine-status">CI INTEGRATION</span>
+                </div>
+
+                <div class="scanner-card">
+                    <span class="engine-number">02</span>
+                    <h3>Semgrep</h3>
+                    <p>Static Code Analysis</p>
+                    <span class="engine-status">CI INTEGRATION</span>
+                </div>
+
+                <div class="scanner-card">
+                    <span class="engine-number">03</span>
+                    <h3>Trivy</h3>
+                    <p>Dependency Vulnerabilities</p>
+                    <span class="engine-status">CI INTEGRATION</span>
+                </div>
+
+                <div class="scanner-card">
+                    <span class="engine-number">04</span>
+                    <h3>Checkov</h3>
+                    <p>Infrastructure Security</p>
+                    <span class="engine-status">CI INTEGRATION</span>
+                </div>
+            </div>
+
+            <a class="pipeline-link"
+               href="https://github.com/karsha4-creator/devsecops-vulnerabilities/actions"
+               target="_blank"
+               rel="noopener noreferrer">
+                View GitHub Actions Pipeline ↗
+            </a>
+        </section>
+
+        <section class="dashboard-panel" id="vulnerabilities">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">RISK MONITORING</p>
+                    <h2>Vulnerability Overview</h2>
+                </div>
+            </div>
+
+            <div class="severity-list">
+                <div class="severity-item">
+                    <span>Critical</span>
+                    <div class="severity-track"><div class="severity-fill critical"></div></div>
+                    <strong>--</strong>
+                </div>
+
+                <div class="severity-item">
+                    <span>High</span>
+                    <div class="severity-track"><div class="severity-fill high"></div></div>
+                    <strong>--</strong>
+                </div>
+
+                <div class="severity-item">
+                    <span>Medium</span>
+                    <div class="severity-track"><div class="severity-fill medium"></div></div>
+                    <strong>--</strong>
+                </div>
+
+                <div class="severity-item">
+                    <span>Low</span>
+                    <div class="severity-track"><div class="severity-fill low"></div></div>
+                    <strong>--</strong>
+                </div>
+            </div>
+
+            <p class="empty-note">Severity data will appear after scanner results are connected.</p>
+        </section>
+
+        <section class="dashboard-panel" id="activity">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">PIPELINE HISTORY</p>
+                    <h2>Recent Scan Activity</h2>
+                </div>
+            </div>
+
+            <div class="empty-state">
+                <div class="empty-icon">⌁</div>
+                <h3>No scan activity yet</h3>
+                <p>Start a repository scan to begin monitoring security activity.</p>
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            <span>SECUREGATE © 2026</span>
+            <span>DEVSECOPS SECURITY PLATFORM</span>
+        </footer>
+
+    </main>
+
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>

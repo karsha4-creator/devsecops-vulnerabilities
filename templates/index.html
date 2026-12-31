@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureGate | Cybersecurity Platform</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="intro" id="intro">
+    <div class="intro-logo">S<span>G</span></div>
+    <p>EVERY SYSTEM HAS A WEAK POINT.</p>
+    <h1>Find it. Fix it.<br>Secure it.</h1>
+    <a class="intro-button" href="#home"
+       onclick="document.getElementById('intro').classList.add('hide')">
+       EXPLORE SECUREGATE ↗
+    </a>
+</div>
+
+<header class="navbar">
+    <a href="/" class="logo">SECURE<span>GATE.</span></a>
+
+    <button class="menu-toggle"
+        onclick="document.getElementById('navLinks').classList.toggle('open')">
+        ☰
+    </button>
+
+    <nav id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#pillars">Capabilities</a>
+        <a href="#identity">Identity</a>
+        <a href="#contact">Contact</a>
+        <a href="/dashboard" class="nav-cta">Dashboard ↗</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-grid"></div>
+
+    <div class="hero-content">
+        <p class="eyebrow">◉ DEVSECOPS SECURITY PLATFORM</p>
+
+        <h1>
+            Beyond the known.<br>
+            <span>Secure the unknown.</span>
+        </h1>
+
+        <p class="hero-desc">
+            Identify vulnerabilities. Detect exposed secrets.
+            Strengthen your applications before attackers find a way in.
+        </p>
+
+        <div class="hero-actions">
+            <a href="/dashboard" class="primary-btn">Explore Dashboard ↗</a>
+            <a href="#about" class="secondary-btn">Discover SecureGate ↓</a>
+        </div>
+    </div>
+
+    <div class="hero-orb">
+        <div class="orb-ring ring-one"></div>
+        <div class="orb-ring ring-two"></div>
+        <div class="orb-core">SG</div>
+    </div>
+
+    <div class="hero-bottom">
+        <span>BUILD SECURELY</span>
+        <span>SCAN CONTINUOUSLY</span>
+        <span>DEPLOY CONFIDENTLY</span>
+    </div>
+</section>
+
+<section class="tools-section">
+    <p>POWERED BY SECURITY TOOLS</p>
+
+    <div class="marquee">
+        <div class="marquee-track">
+            <span>GITLEAKS ✳</span>
+            <span>SEMGREP ✳</span>
+            <span>TRIVY ✳</span>
+            <span>CHECKOV ✳</span>
+            <span>DOCKER ✳</span>
+            <span>FASTAPI ✳</span>
+            <span>GITLEAKS ✳</span>
+            <span>SEMGREP ✳</span>
+            <span>TRIVY ✳</span>
+            <span>CHECKOV ✳</span>
+        </div>
+    </div>
+</section>
+
+<section class="about section" id="about">
+    <p class="eyebrow">01 / THE PURPOSE</p>
+
+    <h2>
+        Security isn't a final step.<br>
+        <span>It's built into every step.</span>
+    </h2>
+
+    <p class="section-desc">
+        SecureGate is a DevSecOps security platform designed to integrate
+        security checks into the software development lifecycle.
+        It brings source-code analysis, secret detection, dependency
+        scanning and infrastructure security into one workflow.
+    </p>
+
+    <div class="about-highlight">
+        <span>01</span>
+        <h3>Develop with security.<br>Deploy with confidence.</h3>
+        <span class="highlight-mark">SG / 2026</span>
+    </div>
+</section>
+
+<section class="pillars section" id="pillars">
+    <p class="eyebrow">02 / OUR CAPABILITIES</p>
+
+    <h2>
+        Security at<br>
+        <span>every layer.</span>
+    </h2>
+
+    <p class="section-desc">
+        Six integrated security capabilities designed to protect
+        applications throughout the development lifecycle.
+    </p>
+
+    <div class="pillar-grid">
+
+        <article class="pillar">
+            <span>01 / SAST</span>
+            <div class="pillar-icon">⌘</div>
+            <h3>Static Code Analysis</h3>
+            <p>Detect insecure coding practices and potential vulnerabilities.</p>
+            <a href="/docs">EXPLORE ↗</a>
+        </article>
+
+        <article class="pillar">
+            <span>02 / SECRET SCANNING</span>
+            <div class="pillar-icon">◈</div>
+            <h3>Secret Detection</h3>
+            <p>Identify exposed passwords, API keys and sensitive credentials.</p>
+            <a href="/docs">EXPLORE ↗</a>
+        </article>
+
+        <article class="pillar">
+            <span>03 / SCA</span>
+            <div class="pillar-icon">⛓</div>
+            <h3>Dependency Security</h3>
+            <p>Discover vulnerabilities in third-party libraries and packages.</p>
+            <a href="/docs">EXPLORE ↗</a>
+        </article>
+
+        <article class="pillar">
+            <span>04 / CONTAINER</span>
+            <div class="pillar-icon">⬡</div>
+            <h3>Container Security</h3>
+            <p>Inspect Docker images and configurations for security weaknesses.</p>
+            <a href="/docs">EXPLORE ↗</a>
+        </article>
+
+        <article class="pillar">
+            <span>05 / AUTOMATION</span>
+            <div class="pillar-icon">⟳</div>
+            <h3>CI/CD Security</h3>
+            <p>Integrate automated security scanning into development workflows.</p>
+            <a href="/docs">EXPLORE ↗</a>
+        </article>
+
+        <article class="pillar">
+            <span>06 / REPORTING</span>
+            <div class="pillar-icon">▤</div>
+            <h3>Security Intelligence</h3>
+            <p>Understand scan findings through severity-based reports.</p>
+            <a href="/dashboard">EXPLORE ↗</a>
+        </article>
+
+    </div>
+</section>
+
+<section class="identity section" id="identity">
+    <p class="eyebrow">03 / OUR IDENTITY</p>
+
+    <h2>Every system has a signature.</h2>
+
+    <p class="section-desc">
+        Every application has a unique attack surface.
+        SecureGate helps uncover weaknesses and build stronger defences.
+    </p>
+
+    <div class="fingerprint">
+        <div class="fingerprint-circle">SG</div>
+    </div>
+
+    <div class="identity-points">
+        <div>
+            <span>01</span>
+            <p>Identify the weakness</p>
+        </div>
+
+        <div>
+            <span>02</span>
+            <p>Understand the risk</p>
+        </div>
+
+        <div>
+            <span>03</span>
+            <p>Strengthen the system</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta" id="contact">
+    <p class="eyebrow">04 / TAKE CONTROL</p>
+
+    <h2>
+        Your code.<br>
+        Your security.<br>
+        <span>Your responsibility.</span>
+    </h2>
+
+    <a href="/dashboard" class="primary-btn">ENTER SECUREGATE ↗</a>
+</section>
+
+</main>
+
+<footer>
+    <a href="/" class="logo">SECURE<span>GATE.</span></a>
+    <p>DEVELOP. SCAN. SECURE.</p>
+    <a href="/docs">API Documentation ↗</a>
+    <p class="copyright">
+        © 2026 SecureGate | DevSecOps Security Platform
+    </p>
+</footer>
+
+</body>
+</html>
